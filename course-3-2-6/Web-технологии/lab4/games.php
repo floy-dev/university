@@ -1,16 +1,10 @@
 <!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="style.css">
-    <title>Свой ход - Игры</title>
-</head>
-<body>
+<html lang="ru">
 
-    <?php include_once 'templates/header.php' ?>
+<?php $pageKey = "games"; require_once(__DIR__ . '/templates/head.php'); ?>
+
+<body>
+    <?php require_once 'templates/header.php' ?>
     <main>
         <div class="games-about column">
             <p class="games__top">НАША КОЛЛЕКЦИЯ</p>
@@ -25,7 +19,7 @@
             <button class="tab">Для компании</button>
         </div>
 
-        <?php include_once 'templates/cards.php' ?>
+        <?php require_once 'templates/cards.php' ?>
 
         <div class="research-tab row">
             <div class="research-left column">
@@ -37,9 +31,9 @@
             </div>
         </div>
     </main>
-    <?php include_once 'templates/footer.php' ?>
+    <?php require_once 'templates/footer.php' ?>
 
-<script type="module" src="src/js/script.js"></script>
+<script type="module" src="/src/js/script.js"></script>
 
 </body>
 </html>

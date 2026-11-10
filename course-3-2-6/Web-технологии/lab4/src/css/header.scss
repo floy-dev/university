@@ -85,4 +85,13 @@
     font-size: 14px;
     line-height: 20px;
     white-space: nowrap;
+    gap: 20px;
+}
+
+.link {
+    text-decoration: none;
+
+    &:hover{
+        text-decoration: underline;
+    }
 }

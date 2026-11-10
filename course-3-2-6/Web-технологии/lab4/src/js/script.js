@@ -68,7 +68,7 @@ if (tabs) {
 }
 
 // валидация формы
-let form = document.querySelector(`.contacts-form`)
+let form = document.querySelector(`.basic-form`)
 if (form !== null) {
     form.querySelector(`button[type="submit"]`).addEventListener('click', event => {
         event.preventDefault()

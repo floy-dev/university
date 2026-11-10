@@ -1,0 +1,152 @@
+.admin-nav{
+    gap: 16px;
+    padding: 24px;
+    min-width: 280px;
+    background-color: white;
+    position: absolute;
+    left: 0;
+    top: 94px;
+    align-items: center;
+    height: calc(100vh - 94px);
+
+    &__title{
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 16px;
+        color: #647168;
+    }
+
+    &__button{
+        width: 100%;
+        text-decoration: none;
+        text-align: center;
+    }
+}
+
+.admin{
+    margin-left: 200px;
+    gap: 32px;
+
+    &__info{
+        justify-content: space-between;
+    }
+
+    &__info-button{
+        text-decoration: none;
+    }
+
+    &__info-count{
+        display: flex;
+        align-items: center;
+        color: #647168;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 23px;
+    }
+}
+
+.admin-table{
+    background-color: white;
+    border: 1px solid #DCE2D9;
+    border-collapse: collapse;
+
+
+    &__head{
+        text-align: left;
+        color: #255D47;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        padding: 24px;
+    }
+
+    &__body{
+        padding: 24px;
+        font-size: 14px;
+        line-height: 20px;
+        color: #20372E;
+    }
+}
+
+.card-manage{
+    width: 100%;
+    padding: 24px;
+    gap: 24px;
+    background-color: white;
+    border-radius: 16px;
+
+    &__title{
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 29px;
+        color: #20372E;
+    }
+
+    .basic-form__input{
+        min-width: 0;
+        font-size: 16px;
+        line-height: 23px;
+        color: #647168;
+    }
+
+    textarea{
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    &__upload{
+        padding: 16px;
+        gap: 24px;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #E9EFE8;
+        border-radius: 16px;
+    }
+
+    &__controls{
+        flex: 1;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    &__label{
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        color: #20372E;
+    }
+
+    &__file{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    &__choose{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 264px;
+        max-width: 100%;
+        min-height: 48px;
+        padding: 12px 24px;
+        border: 1px solid #DCE2D9;
+        text-align: center;
+        line-height: 23px;
+    }
+
+    &__file:focus-visible + &__choose{
+        outline: 2px solid #255D47;
+        outline-offset: 3px;
+    }
+
+    &__image{
+        width: 160px;
+        max-width: 35%;
+        height: 120px;
+        flex-shrink: 0;
+        object-fit: contain;
+        border-radius: 8px;
+    }
+}

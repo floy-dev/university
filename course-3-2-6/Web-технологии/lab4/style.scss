@@ -2,6 +2,8 @@
 @import "src/css/header";
 @import "src/css/main";
 @import "src/css/footer";
+@import "src/css/login";
+@import "src/css/admin";
 
 // libs
 
@@ -24,6 +26,11 @@
     color: #647168;
 }
 
+.center{
+    display: flex;
+    justify-content: center;
+}
+
 .button-green {
     background-color: #255D47;
     border: none;
@@ -31,13 +38,28 @@
     padding: 12.5px 46px;
     border-radius: 8px;
     cursor: pointer;
-    font-family: "Inter Semi Bold", sans-serif;
     font-weight: 600;
     font-size: 16px;
+
+    &:hover{
+        background-color: #20372E;
+    }
 }
 
-.button-green:hover{
-    background-color: #20372E;
+.button-pale {
+    background-color: #E9EFE8;
+    border: none;
+    padding: 12.5px 46px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    color: #255D47;
+
+    &:hover{
+        background-color: #255D47;
+        color: white;
+    }
 }
 
 .button-white{
@@ -47,13 +69,12 @@
     padding: 12.5px 46px;
     border-radius: 8px;
     cursor: pointer;
-    font-family: "Inter Semi Bold", sans-serif;
     font-weight: 600;
     font-size: 16px;
-}
 
-.button-white:hover{
-    color: #647168;
+    &:hover{
+        color: #647168;
+    }
 }
 
 .row{

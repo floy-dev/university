@@ -1,29 +1,23 @@
 <?php
+    session_start();
+
     ini_set('display_errors', '1');
-    error_reporting(E_ALL);
+    error_reporting(E_ERROR);
+
+    if ($_SESSION['email'] !== null){
+        $email = $_SESSION['email'];
+        $name = $_SESSION['name'];
+    }
 
     $errors = [];
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-        $name = htmlspecialchars(trim($_POST['name']), ENT_QUOTES, 'UTF-8');
-        $email = htmlspecialchars(trim($_POST['email']), ENT_QUOTES, 'UTF-8');
         $message = htmlspecialchars(trim($_POST['message']), ENT_QUOTES, 'UTF-8');
 
         $isValid = true;
-
-        if (mb_strlen($name) < 2 || mb_strlen($name) > 10) {
-            $errors['name'] = 'Неверное имя пользователя';
-            $isValid = false;
-        }
-
-        if (preg_match('/^[^\s@]+@[^\s@]+\.[^\s@]+$/', $email) === 0) {
-            $errors['email'] = 'Неверный Email';
-            $isValid = false;
-        }
-
-        if (mb_strlen($message) > 1000) {
-            $errors['message'] = 'Сообщение слишком большое';
+        if (mb_strlen($message) < 2 || mb_strlen($message) > 1000) {
+            $errors['message'] = 'Сообщение некорректное';
             $isValid = false;
         }
 
@@ -34,10 +28,23 @@
             $headers = 'From: svoy-hod@mail.ru' . "\r\n" . 'X-Mailer: PHP/' . phpversion();
 
             try {
+                /** @var PDO $connection */
+                require_once(__DIR__ . "/src/service/database.php");
+
+                $statement = $connection->prepare('INSERT INTO emails (user_id, message) VALUES (:user_id, :message)');
+
+                $statement->execute([
+                    'user_id' => $_SESSION['user_id'],
+                    'message' => $message
+                ]);
+
                 mail($to, $subject, $mailMessage, $headers);
+
+                $response['message'] = 'Сообщение отправлено успешно';
             }
             catch (Exception $e) {
-                // затычка
+                var_dump($e);
+                $errors['message'] = 'Ошибка отправки сообщения';
             }
         }
     }
@@ -46,17 +53,12 @@
 
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="style.css">
-    <title>Свой ход - Контакты</title>
-</head>
+
+<?php $pageKey = "contacts"; require_once(__DIR__ . '/templates/head.php'); ?>
+
 <body>
 
-    <?php include_once 'templates/header.php' ?>
+    <?php require_once 'templates/header.php' ?>
     <main>
         <div class="games-about column">
             <p class="games__top">ОСТАЁМСЯ НА СВЯЗИ</p>
@@ -83,12 +85,12 @@
                 </div>
             </div>
             <div class="contacts-right column">
-                <p class="contacts-form__title">Напишите нам</p>
-                <p class="contacts-form__description">Оставьте сообщение — мы ответим на ваш email</p>
-                <form class="contacts-form column" method="post" action="contacts.php">
+                <p class="basic-form__title">Напишите нам</p>
+                <p class="basic-form__description">Оставьте сообщение — мы ответим на ваш email</p>
+                <form class="basic-form column" method="post" action="contacts.php">
                     <div class="column">
-                        <label class="contacts-form__label" for="name">Представьтесь</label>
-                        <input class="contacts-form__input" name="name" id="name" placeholder="Ваше имя"
+                        <label class="basic-form__label" for="name">Представьтесь</label>
+                        <input class="basic-form__input" name="name" id="name" placeholder="Ваше имя" disabled
                             <?php
                                 if (!empty($name)) {
                                     echo 'value="' . $name . '"';
@@ -97,13 +99,13 @@
                         >
                         <?php
                             echo !empty($errors['name'])
-                                ? '<p class="contacts-form__error">' . $errors['name'] . '</p>'
+                                ? '<p class="basic-form__error">' . $errors['name'] . '</p>'
                                 : '';
                         ?>
                     </div>
                     <div class="column">
-                        <label class="contacts-form__label" for="email">Ваш E-mail</label>
-                        <input class="contacts-form__input" name="email" id="email" placeholder="name@example.com"
+                        <label class="basic-form__label" for="email">Ваш E-mail</label>
+                        <input class="basic-form__input" name="email" id="email" placeholder="name@example.com" disabled
                             <?php
                                 if (!empty($email)) {
                                     echo 'value="' . $email . '"';
@@ -112,13 +114,13 @@
                         >
                         <?php
                             echo !empty($errors['email'])
-                                    ? '<p class="contacts-form__error">' . $errors['email'] . '</p>'
+                                    ? '<p class="basic-form__error">' . $errors['email'] . '</p>'
                                     : '';
                         ?>
                     </div>
                     <div class="column">
-                        <label class="contacts-form__label" for="message">Текст сообщения</label>
-                        <input class="contacts-form__input" name="message" id="message" placeholder="Что вы хотели бы узнать?"
+                        <label class="basic-form__label" for="message">Текст сообщения</label>
+                        <input class="basic-form__input" name="message" id="message" placeholder="Что вы хотели бы узнать?"
                             <?php
                                 if (!empty($message)) {
                                     echo 'value="' . $message . '"';
@@ -127,19 +129,30 @@
                         >
                         <?php
                             echo !empty($errors['message'])
-                                    ? '<p class="contacts-form__error">' . $errors['message'] . '</p>'
+                                    ? '<p class="basic-form__error">' . $errors['message'] . '</p>'
                                     : '';
                         ?>
                     </div>
-                    <button class="button-green" type="submit">Отправить сообщение</button>
-                    <p class="contacts-form__hint">Все поля обязательны для заполнения</p>
+
+                    <?php
+                    echo !empty($response['message'])
+                            ? '<p class="basic-form__success">' . $response['message'] . '</p>'
+                            : '';
+                    ?>
+
+                    <?php if($_SESSION['email']): ?>
+                        <button class="button-green" type="submit">Отправить сообщение</button>
+                    <?php else: ?>
+                        <p class="contacts-qa__label">Для отправки сообщения, зарегистрируйтесь на сайте</p>
+                    <?php endif ?>
+                    <p class="basic-form__hint">Все поля обязательны для заполнения</p>
                 </form>
             </div>
         </div>
     </main>
 
-    <?php include_once 'templates/footer.php' ?>
+    <?php require_once 'templates/footer.php' ?>
 
-    <script type="module" src="src/js/script.js"></script>
+    <script type="module" src="/src/js/script.js"></script>
 </body>
 </html>

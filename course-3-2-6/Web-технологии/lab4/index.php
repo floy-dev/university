@@ -1,15 +1,15 @@
+<?php
+    ini_set('display_errors', '1');
+    error_reporting(E_ERROR);
+?>
+
 <!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="style.css">
-    <title>Свой ход - Главная</title>
-</head>
+<html lang="ru">
+
+<?php $pageKey = "index"; require_once(__DIR__ . '/templates/head.php'); ?>
+
 <body>
-    <?php include_once 'templates/header.php' ?>
+    <?php require_once 'templates/header.php' ?>
     <main>
 
         <div class="about column">
@@ -49,11 +49,11 @@
             </div>
         </div>
 
-        <?php include_once 'templates/cards.php' ?>
+        <?php require_once 'templates/cards.php' ?>
 
     </main>
-    <?php include_once 'templates/footer.php' ?>
+    <?php require_once 'templates/footer.php' ?>
 
-    <script type="module" src="src/js/script.js"></script>
+    <script type="module" src="/src/js/script.js"></script>
 </body>
 </html>

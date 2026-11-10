@@ -1,16 +1,26 @@
+<?php
+
+ini_set('display_errors', '1');
+error_reporting(E_ERROR);
+
+/** @var PDO $connection */
+require_once(__DIR__ . "/src/service/database.php");
+
+$statement = $connection->prepare('SELECT * FROM schedule');
+
+$statement->execute();
+
+$schedules = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
+
 <!doctype html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" href="style.css">
-    <title>Свой ход - Расписание</title>
-</head>
+<html lang="ru">
+
+<?php $pageKey = "schedule"; require_once(__DIR__ . '/templates/head.php'); ?>
+
 <body>
 
-    <?php include_once 'templates/header.php' ?>
+    <?php require_once 'templates/header.php' ?>
     <main>
         <div class="games-about column">
             <p class="games__top">ВСТРЕЧАЕМСЯ ЗА ИГРОЙ</p>
@@ -40,30 +50,14 @@
             </thead>
 
             <tbody>
-                <tr>
-                    <td class="schedule-table__body">Пятница</td>
-                    <td class="schedule-table__body">19:00–22:00</td>
-                    <td class="schedule-table__body">Вечер знакомств</td>
-                    <td class="schedule-table__body">Новичкам</td>
-                </tr>
-                <tr>
-                    <td class="schedule-table__body">Суббота</td>
-                    <td class="schedule-table__body">19:00–22:00</td>
-                    <td class="schedule-table__body">Семейная игротека</td>
-                    <td class="schedule-table__body">Опытным игрокам</td>
-                </tr>
-                <tr>
-                    <td class="schedule-table__body">Суббота</td>
-                    <td class="schedule-table__body">19:00–22:00</td>
-                    <td class="schedule-table__body">Время стратегий</td>
-                    <td class="schedule-table__body">Опытным игрокам</td>
-                </tr>
-                <tr>
-                    <td class="schedule-table__body">Воскресенье</td>
-                    <td class="schedule-table__body">19:00–22:00</td>
-                    <td class="schedule-table__body">Играем всей компанией</td>
-                    <td class="schedule-table__body">Всем желающим</td>
-                </tr>
+                <?php foreach ($schedules as $schedule) : ?>
+                    <tr>
+                        <td class="schedule-table__body"><?= $schedule['day'] ?></td>
+                        <td class="schedule-table__body"><?= $schedule['time'] ?></td>
+                        <td class="schedule-table__body"><?= $schedule['title'] ?></td>
+                        <td class="schedule-table__body"><?= $schedule['level'] ?></td>
+                    </tr>
+                <?php endforeach ?>
             </tbody>
         </table>
 
@@ -76,9 +70,9 @@
             </div>
         </div>
     </main>
-    <?php include_once 'templates/footer.php' ?>
+    <?php require_once 'templates/footer.php' ?>
 
-<script type="module" src="src/js/script.js"></script>
+<script type="module" src="/src/js/script.js"></script>
 
 </body>
 </html>

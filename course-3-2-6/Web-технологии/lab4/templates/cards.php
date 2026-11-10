@@ -1,31 +1,32 @@
+<?php
+
+ini_set('display_errors', '1');
+error_reporting(E_ERROR);
+
+/** @var PDO $connection */
+require_once(__DIR__ . "/../src/service/database.php");
+
+$statement = $connection->prepare('SELECT * FROM cards');
+
+$statement->execute();
+
+$cards = $statement->fetchAll(PDO::FETCH_ASSOC);
+?>
+
 <div class="cards-list column">
     <div class="cards-list__title row">
         <p>Во что сыграем?</p>
         <a class="cards-list__link" href="#">Все игры →</a>
     </div>
     <div class="cards">
-        <div class="card column">
-            <div class="card__img" style="background-image: url('data/1.jpg')"></div>
-            <p class="card__category">СТРАТЕГИЯ</p>
-            <p class="card__title">Лесные тропы</p>
-            <p class="card__description">Прокладывайте маршруты и открывайте новые места</p>
-            <p class="card__info">2–4 игрока · 30–45 минут</p>
-        </div>
-
-        <div class="card column">
-            <div class="card__img" style="background-image: url('data/2.jpg')"></div>
-            <p class="card__category">ДЛЯ СЕМЬИ</p>
-            <p class="card__title">Город мастеров</p>
-            <p class="card__description">Стройте уютный город и обменивайтесь ресурсами</p>
-            <p class="card__info">2–5 игроков · 40–60 минут</p>
-        </div>
-
-        <div class="card column">
-            <div class="card__img" style="background-image: url('data/3.jpg')"></div>
-            <p class="card__category">ДЛЯ КОМПАНИИ</p>
-            <p class="card__title">Слово за слово</p>
-            <p class="card__description">Объясняйте слова и ищите неожиданные ассоциации</p>
-            <p class="card__info">4–8 игроков · 20–30 минут</p>
-        </div>
+        <?php foreach ($cards as $card) : ?>
+            <div class="card column">
+                <div class="card__img" style="background-image: url('<?= $card['image_path'] ?>')"></div>
+                <p class="card__category"><?= $card['category'] ?></p>
+                <p class="card__title"><?= $card['name'] ?></p>
+                <p class="card__description"><?= $card['description'] ?></p>
+                <p class="card__info"><?= $card['player_info'] ?> · <?= $card['time_info'] ?></p>
+            </div>
+        <?php endforeach ?>
     </div>
 </div>

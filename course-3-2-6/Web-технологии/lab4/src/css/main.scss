@@ -376,9 +376,10 @@ main{
 
 .contacts-right{
     gap: 24px;
+    width: 560px;
 }
 
-.contacts-form{
+.basic-form{
     gap: 24px;
 
     &__title{
@@ -405,7 +406,6 @@ main{
 
     &__input{
         padding: 16px;
-        width: 560px;
         border-radius: 8px;
         border: 1px solid #DCE2D9;
 
@@ -419,6 +419,14 @@ main{
         font-weight: 500;
         line-height: 20px;
         color: #dc3545;
+        margin-bottom: 8px;
+    }
+
+    &__success{
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        color: #255D47;
         margin-bottom: 8px;
     }
 
