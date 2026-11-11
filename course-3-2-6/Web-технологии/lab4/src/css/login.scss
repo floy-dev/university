@@ -1,0 +1,21 @@
+.login{
+    padding: 32px;
+    gap: 24px;
+    width: 552px;
+    margin: 52px auto;
+    background-color: white;
+
+    &__title{
+        color: #20372E;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 46px;
+    }
+
+    &__description{
+        color: #647168;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 23px;
+    }
+}

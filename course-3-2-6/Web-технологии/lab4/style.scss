@@ -1,0 +1,92 @@
+@import "src/css/font";
+@import "src/css/header";
+@import "src/css/main";
+@import "src/css/footer";
+@import "src/css/login";
+@import "src/css/admin";
+
+// libs
+
+@import "src/js/lib/slimselect.css";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+.color-inc{
+    color: #20372E;
+}
+.color-green{
+    color: #255D47;
+}
+.color-muted{
+    color: #647168;
+}
+
+.center{
+    display: flex;
+    justify-content: center;
+}
+
+.button-green {
+    background-color: #255D47;
+    border: none;
+    color: white;
+    padding: 12.5px 46px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+
+    &:hover{
+        background-color: #20372E;
+    }
+}
+
+.button-pale {
+    background-color: #E9EFE8;
+    border: none;
+    padding: 12.5px 46px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    color: #255D47;
+
+    &:hover{
+        background-color: #255D47;
+        color: white;
+    }
+}
+
+.button-white{
+    background-color: white;
+    border: none;
+    color: #255D47;
+    padding: 12.5px 46px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+
+    &:hover{
+        color: #647168;
+    }
+}
+
+.row{
+    display: flex;
+    flex-direction: row;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.hide{
+    display: none;
+}

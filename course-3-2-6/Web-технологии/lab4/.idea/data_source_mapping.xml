@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/admin/cards-manage.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/admin/cards.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/admin/emails-manage.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/admin/emails.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/admin/pages-manage.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/admin/pages.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/admin/schedule-manage.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/admin/schedule.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/contacts.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/login.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/register.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/schedule.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+    <file url="file://$PROJECT_DIR$/templates/cards.php" value="30faf49a-ae39-4138-b0e8-b53a2772c232" />
+  </component>
+</project>
