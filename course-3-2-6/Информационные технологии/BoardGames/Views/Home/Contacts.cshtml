@@ -1,0 +1,58 @@
+@model ContactViewDto
+@{
+    ViewData["Title"] = "Контакты";
+}
+
+<div class="games-about column">
+    <p class="games__top">ОСТАЁМСЯ НА СВЯЗИ</p>
+    <p class="games__title">Приходите играть</p>
+    <p class="games__description">Поможем выбрать встречу, найти компанию и ответим на ваши вопросы</p>
+</div>
+
+<div class="contacts row">
+    <div class="contacts-left column">
+        <div class="contacts-about-us column">
+            <p class="contacts-about-us__title">Клуб «Свой ход»</p>
+            <p class="contacts-about-us__label">Адрес клуба</p>
+            <p class="contacts-about-us__data">Славянская ул., 15</p>
+            <p class="contacts-about-us__label">Электронная почта</p>
+            <p class="contacts-about-us__data">svoy-hod@mail.ru</p>
+            <p class="contacts-about-us__label">Часы работы</p>
+            <p class="contacts-about-us__data">14:00 - 23:00</p>
+        </div>
+        <div class="contacts-qa column">
+            <p class="contacts-qa__label">Можно прийти одному?</p>
+            <p class="contacts-qa__data">Да, ведущий поможет найти компанию и подходящую игру</p>
+            <p class="contacts-qa__label">Нужно ли знать правила?</p>
+            <p class="contacts-qa__data">Нет, мы объясним всё перед началом партии</p>
+        </div>
+    </div>
+    <div class="contacts-right column">
+        <p class="contacts-form__title">Напишите нам</p>
+        <p class="contacts-form__description">Оставьте сообщение — мы ответим на ваш email</p>
+        @if (TempData["ContactStatus"] is string status)
+        {
+            <p class="form-status" role="status">@status</p>
+        }
+        <form class="contacts-form column" method="post" asp-controller="Home" asp-action="Contacts">
+            <div asp-validation-summary="ModelOnly" class="form-error" role="alert"></div>
+            <div class="column">
+                <label class="contacts-form__label" for="name">Представьтесь</label>
+                <input class="contacts-form__input" id="name" asp-for="Name" maxlength="100" required placeholder="Ваше имя">
+                <span asp-validation-for="Name" class="form-error"></span>
+            </div>
+            <div class="column">
+                <label class="contacts-form__label" for="email">Ваш E-mail</label>
+                <input class="contacts-form__input" id="email" asp-for="Email" type="email" maxlength="254" required placeholder="name@example.com">
+                <span asp-validation-for="Email" class="form-error"></span>
+            </div>
+            <div class="column">
+                <label class="contacts-form__label" for="message">Текст сообщения</label>
+                <textarea class="contacts-form__input" id="message" asp-for="Message" wrap="hard" maxlength="5000" rows="4" required placeholder="Что вы хотели бы узнать?"></textarea>
+                <span asp-validation-for="Message" class="form-error"></span>
+            </div>
+            <button class="button-green" type="submit">Отправить сообщение</button>
+            <p class="contacts-form__hint">Все поля обязательны для заполнения</p>
+        </form>
+    </div>
+</div>

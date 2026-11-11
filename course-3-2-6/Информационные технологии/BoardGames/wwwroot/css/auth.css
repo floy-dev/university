@@ -1,0 +1,12 @@
+.auth { width: 1088px; margin: 48px auto; align-items: center; justify-content: center; }
+.auth__description { color: #647168; font-size: 16px; line-height: 23px; }
+.auth__card { width: 552px; padding: 32px; background-color: white; border-radius: 16px; gap: 24px; }
+.auth__heading { gap: 8px; }
+.auth__heading h1 { color: #20372E; font-size: 32px; line-height: 46px; }
+.auth__form { gap: 24px; }
+.auth__field { gap: 8px; }
+.auth__field label { color: #20372E; font-size: 14px; font-weight: 500; line-height: 20px; }
+.auth__field input { width: 100%; padding: 16px; border: 1px solid #DCE2D9; border-radius: 8px; font-size: 16px; line-height: 23px; }
+.auth__remember { display: flex; align-items: center; gap: 8px; color: #647168; font-size: 14px; line-height: 20px; }
+.auth__submit { width: 100%; }
+.auth__submit:disabled { cursor: not-allowed; }

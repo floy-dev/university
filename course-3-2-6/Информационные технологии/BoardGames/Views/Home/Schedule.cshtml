@@ -1,0 +1,63 @@
+@model IReadOnlyList<Schedule>
+@{
+    ViewData["Title"] = "Расписание";
+}
+
+<div class="games-about column">
+    <p class="games__top">ВСТРЕЧАЕМСЯ ЗА ИГРОЙ</p>
+    <p class="games__title">Расписание встреч</p>
+    <p class="games__description">Выберите удобный вечер. Для участия достаточно хорошего настроения</p>
+</div>
+
+@if (Model.Count > 0)
+{
+    var meeting = Model[0];
+    <div class="research-tab row">
+        <div class="research-left column">
+            <p class="research-tab__pretitle">ВСТРЕЧА КЛУБА</p>
+            <p class="research-tab__title">@meeting.Day · @meeting.Name</p>
+            <p class="research-tab__description">@meeting.Time / @meeting.Level</p>
+        </div>
+        <div class="research-right">
+            <a class="button-green" asp-controller="Home" asp-action="Contacts">Задать вопрос</a>
+        </div>
+    </div>
+}
+
+<table class="schedule-table">
+    <thead>
+        <tr style="background-color: #E9EFE8">
+            <th scope="col" class="schedule-table__head">День</th>
+            <th scope="col" class="schedule-table__head">Время</th>
+            <th scope="col" class="schedule-table__head">Встреча</th>
+            <th scope="col" class="schedule-table__head">Кому подойдёт</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model.Count == 0)
+        {
+            <tr>
+                <td class="schedule-table__body" colspan="4">В расписании пока нет встреч</td>
+            </tr>
+        }
+        @foreach (var schedule in Model)
+        {
+            <tr>
+                <td class="schedule-table__body">@schedule.Day</td>
+                <td class="schedule-table__body">@schedule.Time</td>
+                <td class="schedule-table__body">@schedule.Name</td>
+                <td class="schedule-table__body">@schedule.Level</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="schedule-info column">
+    <p class="schedule__title">Если вы у нас впервые</p>
+    <div class="column">
+        <p class="schedule__point">• Приходите за 10 минут до начала</p>
+        <p class="schedule__point">• Выбирайте игры по настроению, а не по опыту</p>
+        <p class="schedule__point">• Задавайте вопросы ведущему — он поможет с правилами</p>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+@model IReadOnlyList<GamePreviewViewDto>
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="about column">
+    <div class="about__info">КЛУБ НАСТОЛЬНЫХ ИГР</div>
+    <div class="row">
+        <div class="about__data">
+            <div class="about__title">
+                <p>Хорошая компания начинается с игры</p>
+            </div>
+            <div class="about__description">
+                <p>Приходите с друзьями или знакомьтесь за игровым столом. Поможем выбрать игру и разобраться в правилах</p>
+            </div>
+            <div class="about__buttons row">
+                <a class="button-green about__view-all" asp-controller="Home" asp-action="Games">Смотреть игры</a>
+                <a class="button-white" asp-controller="Home" asp-action="Schedule">Расписание встреч</a>
+            </div>
+        </div>
+        <div class="about-image"></div>
+    </div>
+    <div class="about__posttitle">
+        <p>Для новичков и опытных игроков</p>
+    </div>
+</div>
+<div class="steps row">
+    <div class="step column">
+        <p class="step-title">01 Выберите игру</p>
+        <p class="step-description">Стратегии, семейные игры и игры для компании</p>
+    </div>
+    <div class="step column">
+        <p class="step-title">02 Садитесь за стол</p>
+        <p class="step-description">Можно прийти одному — найдём компанию</p>
+    </div>
+    <div class="step column">
+        <p class="step-title">03 Сделайте свой ход</p>
+        <p class="step-description">Объясним правила и поможем начать</p>
+    </div>
+</div>
+<partial name="_GameCards" model="Model" />

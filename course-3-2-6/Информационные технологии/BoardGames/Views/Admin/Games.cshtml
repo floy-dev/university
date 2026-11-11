@@ -1,0 +1,42 @@
+@model IReadOnlyList<GamePreviewViewDto>
+@{
+    ViewData["Title"] = "Карточки игр";
+}
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+    <p class="text-body-secondary mb-0">Коллекция клуба · @Model.Count</p>
+    <a class="btn btn-success" asp-action="CreateGame">
+        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Добавить игру
+    </a>
+</div>
+<adminlte-card title="Коллекция игр">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Игра</th>
+                    <th scope="col">Категория</th>
+                    <th scope="col">Игроков</th>
+                    <th scope="col">Время</th>
+                    <th scope="col"><span class="visually-hidden">Действия</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var game in Model)
+                {
+                    <tr>
+                        <td>@game.Title</td>
+                        <td>@game.Category</td>
+                        <td>@game.MinPlayers–@game.MaxPlayers</td>
+                        <td>@game.MinMinutes–@game.MaxMinutes мин</td>
+                        <td class="text-end">
+                            <a class="btn btn-outline-success btn-sm" asp-action="EditGame" asp-route-id="@game.Id">
+                                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Редактировать
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</adminlte-card>

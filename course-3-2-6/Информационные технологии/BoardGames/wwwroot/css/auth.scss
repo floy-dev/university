@@ -1,0 +1,71 @@
+.auth {
+    width: 1088px;
+    margin: 48px auto;
+    align-items: center;
+    justify-content: center;
+
+    &__description {
+        color: #647168;
+        font-size: 16px;
+        line-height: 23px;
+    }
+
+    &__card {
+        width: 552px;
+        padding: 32px;
+        background-color: white;
+        border-radius: 16px;
+        gap: 24px;
+    }
+
+    &__heading {
+        gap: 8px;
+
+        h1 {
+            color: #20372E;
+            font-size: 32px;
+            line-height: 46px;
+        }
+    }
+
+    &__form {
+        gap: 24px;
+    }
+
+    &__field {
+        gap: 8px;
+
+        label {
+            color: #20372E;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid #DCE2D9;
+            border-radius: 8px;
+            font-size: 16px;
+            line-height: 23px;
+        }
+    }
+
+    &__remember {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: #647168;
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    &__submit {
+        width: 100%;
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+}

@@ -1,0 +1,34 @@
+@model LoginViewDto
+@{
+    ViewData["Title"] = "Вход администратора";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+}
+
+<div class="auth row">
+    <section class="auth__card column" aria-labelledby="login-title">
+        <div class="auth__heading column">
+            <h1 id="login-title">Вход администратора</h1>
+            <p class="auth__description">Введите служебную почту и пароль</p>
+        </div>
+        <form class="auth__form column" method="post" asp-controller="Security" asp-action="Login">
+            <div asp-validation-summary="ModelOnly" class="form-error" role="alert"></div>
+            <div class="auth__field column">
+                <label for="login-email">Электронная почта</label>
+                <input id="login-email" asp-for="Email" type="email" autocomplete="username" placeholder="name@example.com" required />
+                <span asp-validation-for="Email" class="form-error"></span>
+            </div>
+            <div class="auth__field column">
+                <label for="login-password">Пароль</label>
+                <input id="login-password" asp-for="Password" type="password" autocomplete="current-password" placeholder="Введите пароль" required />
+                <span asp-validation-for="Password" class="form-error"></span>
+            </div>
+            <label class="auth__remember">
+                <input type="checkbox" asp-for="RememberMe" /> Запомнить меня
+            </label>
+            <button class="button-green auth__submit" type="submit">Войти</button>
+        </form>
+    </section>
+</div>

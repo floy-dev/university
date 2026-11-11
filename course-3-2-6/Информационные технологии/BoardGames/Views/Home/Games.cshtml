@@ -1,0 +1,30 @@
+@model IReadOnlyList<GamePreviewViewDto>
+@{
+    ViewData["Title"] = "Игры";
+}
+
+<div class="games-about column">
+    <p class="games__top">НАША КОЛЛЕКЦИЯ</p>
+    <p class="games__title">Игры для любого настроения</p>
+    <p class="games__description">Выбирайте спокойную стратегию, семейную игру или шумную партию с друзьями</p>
+</div>
+
+<div class="tabs row">
+    <a class="tab @(ViewData["Category"] is null ? "tab-active" : "")" asp-action="Games">Все игры</a>
+    @foreach (var category in new[] { "Стратегия", "Для семьи", "Для компании" })
+    {
+        <a class="tab @((string?)ViewData["Category"] == category ? "tab-active" : "")" asp-action="Games" asp-route-category="@category">@(category == "Стратегия" ? "Стратегии" : category)</a>
+    }
+</div>
+
+<partial name="_GameCards" model="Model" />
+
+<div class="research-tab row">
+    <div class="research-left column">
+        <p class="research-tab__title">Не знаете, с чего начать?</p>
+        <p class="research-tab__description">Расскажите, сколько вас и какие игры вам нравятся — поможем выбрать</p>
+    </div>
+    <div class="research-right">
+        <a class="button-green" asp-controller="Home" asp-action="Contacts">Задать вопрос</a>
+    </div>
+</div>

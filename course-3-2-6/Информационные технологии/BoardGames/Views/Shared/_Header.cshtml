@@ -1,0 +1,18 @@
+<header class="header row">
+    <div class="header__content">
+        <div class="logo">
+            <img class="logo-img" src="~/data/logo.svg" alt="изображение">
+            <div class="column">
+                <h3 class="color-inc">Свой ход</h3>
+                <p class="color-muted">Клуб настольных игр</p>
+            </div>
+        </div>
+        <nav class="menu row color-green" aria-label="Основная навигация">
+            <a asp-controller="Home" asp-action="Index">Главная</a>
+            <a asp-controller="Home" asp-action="Games">Игры</a>
+            <a asp-controller="Home" asp-action="Schedule">Расписание</a>
+            <a asp-controller="Home" asp-action="Contacts">Контакты</a>
+        </nav>
+        <a class="header__login" asp-controller="Security" asp-action="Login">Войти</a>
+    </div>
+</header>
