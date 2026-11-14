@@ -3,20 +3,24 @@
     ViewData["Title"] = "Сообщение посетителя";
 }
 
-<a class="btn btn-link ps-0 mb-3" asp-action="Messages">← К списку сообщений</a>
-<adminlte-card title="@Model.Name">
-    <p><a href="mailto:@Model.Email">@Model.Email</a></p>
-    <p class="text-body-secondary">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
-    <div class="border-top pt-3 mb-4">
+<div>
+    <a class="admin__info-button button-pale" asp-action="Messages">← К списку сообщений</a>
+</div>
+
+<section class="card-manage column">
+    <h2 class="card-manage__title">@Model.Name</h2>
+    <div class="column">
+        <p><a class="color-green" href="mailto:@Model.Email">@Model.Email</a></p>
+        <p class="color-muted">@Model.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+    </div>
+    <div>
         @foreach (var line in Model.Message.Split('\n'))
         {
             <div>@line</div>
         }
     </div>
-    <div class="d-flex gap-2 flex-wrap">
-        <form method="post" asp-action="SetMessageRead" asp-route-id="@Model.Id">
-            <input type="hidden" name="isRead" value="@((!Model.IsRead).ToString().ToLowerInvariant())" />
-            <button class="btn btn-outline-secondary" type="submit">@(Model.IsRead ? "Отметить непрочитанным" : "Отметить прочитанным")</button>
-        </form>
-    </div>
-</adminlte-card>
+    <form method="post" asp-action="SetMessageRead" asp-route-id="@Model.Id">
+        <input type="hidden" name="isRead" value="@((!Model.IsRead).ToString().ToLowerInvariant())" />
+        <button class="button-pale" type="submit">@(Model.IsRead ? "Отметить непрочитанным" : "Отметить прочитанным")</button>
+    </form>
+</section>

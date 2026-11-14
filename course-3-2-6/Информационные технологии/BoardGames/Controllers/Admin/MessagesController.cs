@@ -29,7 +29,7 @@ public class MessagesController(ApplicationDbContext db) : Controller
     public IActionResult Message(int id)
     {
         var message = db.ContactMessages.FirstOrDefault(message => message.Id == id);
-        return message is null ? NotFound() : View("~/Views/Admin/Message.cshtml", message);
+        return message == null ? NotFound() : View("~/Views/Admin/Message.cshtml", message);
     }
 
     [HttpPost]
@@ -37,7 +37,7 @@ public class MessagesController(ApplicationDbContext db) : Controller
     public IActionResult SetMessageRead(int id, bool isRead)
     {
         var message = db.ContactMessages.Find(id);
-        if (message is null)
+        if (message == null)
         {
             return NotFound();
         }

@@ -1,10 +1,9 @@
 {
   "version": 2,
-  "dgSpecHash": "9mfBbDguuuc=",
+  "dgSpecHash": "BziLiQ3L2yw=",
   "success": true,
   "projectFilePath": "C:\\Users\\acced\\OneDrive\\Desktop\\university\\course-3-2-6\\Информационные технологии\\BoardGames\\BoardGames.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\acced\\.nuget\\packages\\colorlibhq.adminlte.aspnetcore\\0.3.1\\colorlibhq.adminlte.aspnetcore.0.3.1.nupkg.sha512",
     "C:\\Users\\acced\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\acced\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.14\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.14.nupkg.sha512",
     "C:\\Users\\acced\\.nuget\\packages\\microsoft.build.framework\\18.0.2\\microsoft.build.framework.18.0.2.nupkg.sha512",

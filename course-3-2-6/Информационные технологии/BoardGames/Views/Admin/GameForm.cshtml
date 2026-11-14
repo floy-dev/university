@@ -1,70 +1,71 @@
 @model GameEditViewDto
 @{
     var isNew = Model.Id == 0;
+    var imageUrl = ViewData["GameImageUrl"] as string;
     ViewData["Title"] = isNew ? "Новая игра" : "Редактирование игры";
 }
 
-<a class="btn btn-link ps-0 mb-3" asp-action="Games">
-    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i> К списку игр
-</a>
-<div class="row g-4">
-    <div class="col-12">
-        <adminlte-card title="Основная информация">
-            <form method="post" asp-action="SaveGame" enctype="multipart/form-data">
-                <input asp-for="Id" type="hidden" />
-                <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
-                <div class="mb-3">
-                    <label class="form-label" asp-for="Title">Название игры</label>
-                    <input class="form-control" asp-for="Title" placeholder="Введите название" autocomplete="off" />
-                </div>
-                <div class="mb-3">
-                    <label class="form-label" asp-for="Category">Категория</label>
-                    <select class="form-select" asp-for="Category">
-                        <option value="">Выберите категорию</option>
-                        <option>Стратегия</option>
-                        <option>Для семьи</option>
-                        <option>Для компании</option>
-                    </select>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label" asp-for="Description">Описание</label>
-                    <textarea class="form-control" asp-for="Description" rows="4" placeholder="Кратко расскажите об игре"></textarea>
-                </div>
-                <div class="row g-3 mb-3">
-                    <div class="col-sm-6">
-                        <label class="form-label" asp-for="MinPlayers">Минимум игроков</label>
-                        <input class="form-control" asp-for="MinPlayers" type="number" min="1" placeholder="2" />
-                    </div>
-                    <div class="col-sm-6">
-                        <label class="form-label" asp-for="MaxPlayers">Максимум игроков</label>
-                        <input class="form-control" asp-for="MaxPlayers" type="number" min="1" placeholder="4" />
-                    </div>
-                    <div class="col-sm-6">
-                        <label class="form-label" asp-for="MinMinutes">От, минут</label>
-                        <input class="form-control" asp-for="MinMinutes" type="number" min="1" placeholder="30" />
-                    </div>
-                    <div class="col-sm-6">
-                        <label class="form-label" asp-for="MaxMinutes">До, минут</label>
-                        <input class="form-control" asp-for="MaxMinutes" type="number" min="1" placeholder="60" />
-                    </div>
-                </div>
-                <div class="mb-4">
-                    <label class="form-label" asp-for="Image">Изображение</label>
-                    <input class="form-control" asp-for="Image" type="file" accept="image/jpeg,image/png" />
-                    <div class="form-text">JPG или PNG, до 5 МБ@(isNew ? "" : ", оставьте поле пустым, чтобы сохранить текущее изображение")</div>
-                </div>
-                <div class="d-flex flex-wrap gap-2">
-                    <button class="btn btn-success" type="submit">Сохранить</button>
-                    <a class="btn btn-outline-secondary" asp-action="Games">Отмена</a>
-
-                </div>
-            </form>
-            @if (!isNew)
-            {
-                <form class="mt-3" method="post" asp-action="DeleteGame" asp-route-id="@Model.Id" onsubmit="return confirm('Удалить эту игру?')">
-                    <button class="btn btn-outline-danger" type="submit">Удалить игру</button>
-                </form>
-            }
-        </adminlte-card>
-    </div>
+<div>
+    <a class="admin__info-button button-pale" asp-action="Games">← К списку игр</a>
 </div>
+
+<form class="basic-form card-manage column" method="post" asp-action="SaveGame" enctype="multipart/form-data">
+    <h2 class="card-manage__title">Основная информация</h2>
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="All" class="basic-form__error form-error" role="alert"></div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="Title">Название игры</label>
+        <input class="basic-form__input" asp-for="Title" placeholder="Введите название" autocomplete="off" />
+    </div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="CategoryId">Категория</label>
+        <select class="basic-form__input" asp-for="CategoryId" asp-items="ViewBag.Categories">
+            <option value="">Выберите категорию</option>
+        </select>
+    </div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="Description">Описание</label>
+        <textarea class="basic-form__input" asp-for="Description" rows="4" placeholder="Кратко расскажите об игре"></textarea>
+    </div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="MinPlayers">Минимум игроков</label>
+        <input class="basic-form__input" asp-for="MinPlayers" type="number" min="1" placeholder="2" />
+    </div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="MaxPlayers">Максимум игроков</label>
+        <input class="basic-form__input" asp-for="MaxPlayers" type="number" min="1" placeholder="4" />
+    </div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="MinMinutes">От, минут</label>
+        <input class="basic-form__input" asp-for="MinMinutes" type="number" min="1" placeholder="30" />
+    </div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="MaxMinutes">До, минут</label>
+        <input class="basic-form__input" asp-for="MaxMinutes" type="number" min="1" placeholder="60" />
+    </div>
+    <div class="card-manage__upload row">
+        <div class="card-manage__controls column">
+            <p class="card-manage__label">Изображение</p>
+            <input class="card-manage__file" asp-for="Image" type="file" accept="image/jpeg,image/png" aria-describedby="game-image-status" />
+            <label class="card-manage__choose button-white" asp-for="Image">@(isNew ? "Выбрать изображение" : "Заменить изображение")</label>
+            <p class="basic-form__hint">JPG или PNG, до 5 МБ@(isNew ? "" : ", оставьте поле пустым, чтобы сохранить текущее изображение")</p>
+            <p id="game-image-status" class="basic-form__hint" role="status">@(imageUrl == null ? "Изображение не выбрано" : "Текущее изображение")</p>
+        </div>
+        <img id="game-image-preview" class="card-manage__image" src="@imageUrl" alt="Изображение игры" hidden="@(imageUrl == null)" />
+    </div>
+    <div class="row center admin-actions">
+        <button class="button-green" type="submit">@(isNew ? "Создать" : "Сохранить")</button>
+        <a class="admin__info-button button-pale" asp-action="Games">Отмена</a>
+    </div>
+</form>
+
+@if (!isNew)
+{
+    <form class="row center" method="post" asp-action="DeleteGame" asp-route-id="@Model.Id" onsubmit="return confirm('Удалить эту игру?')">
+        <button class="button-pale" type="submit">Удалить игру</button>
+    </form>
+}
+
+@section Scripts {
+    <script type="module" src="~/js/game-image-preview.js" asp-append-version="true"></script>
+}

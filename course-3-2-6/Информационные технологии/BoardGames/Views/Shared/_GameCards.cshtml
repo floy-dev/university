@@ -3,11 +3,11 @@
 <div class="cards-list column">
     <div class="cards-list__title row">
         <p>Во что сыграем?</p>
-        <a class="cards-list__link" asp-controller="Home" asp-action="Games">Все игры →</a>
+        <a class="cards-list__link" asp-controller="Catalog" asp-action="Games">Все игры →</a>
     </div>
     @if (Model.Count == 0)
     {
-        <p class="color-muted">В этой категории пока нет игр</p>
+        <p class="color-muted">@(ViewData["GameSearch"] != null ? "По этому запросу ничего не найдено" : "В этой категории пока нет игр")</p>
     }
     else
     {
@@ -15,7 +15,7 @@
             @foreach (var game in Model)
             {
                 <div class="card column">
-                    <div class="card__img" style="background-image: url('@Url.Action("GameImage", "Home", new { id = game.Id })')"></div>
+                    <div class="card__img" style="background-image: url('@Url.Action("GameImage", "Catalog", new { id = game.Id })')"></div>
                     <p class="card__category">@game.Category</p>
                     <p class="card__title">@game.Title</p>
                     <p class="card__description">@game.Description</p>
@@ -23,5 +23,6 @@
                 </div>
             }
         </div>
+        <script type="module" src="~/js/card-animation.js" asp-append-version="true"></script>
     }
 </div>

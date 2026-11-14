@@ -1,0 +1,296 @@
+.basic-form {
+  gap: 24px;
+}
+
+.basic-form__title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 35px;
+  color: #20372E;
+}
+
+.basic-form__description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23px;
+  color: #647168;
+}
+
+.basic-form__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #20372E;
+  margin-bottom: 8px;
+}
+
+.basic-form__input {
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #DCE2D9;
+}
+
+.basic-form__input.error {
+  color: #dc3545;
+}
+
+.basic-form__error {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #dc3545;
+  margin-bottom: 8px;
+}
+
+.basic-form__success {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #255D47;
+  margin-bottom: 8px;
+}
+
+.basic-form__hint {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+  color: #647168;
+}
+
+.admin-nav {
+  gap: 16px;
+  padding: 24px;
+  min-width: 280px;
+  background-color: white;
+  position: absolute;
+  left: 0;
+  top: 94px;
+  align-items: center;
+  height: calc(100vh - 94px);
+}
+
+.admin-nav__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  color: #647168;
+}
+
+.admin-nav__button {
+  width: 100%;
+  text-decoration: none;
+  text-align: center;
+}
+
+.admin {
+  margin-left: 200px;
+  gap: 32px;
+}
+
+.admin__info {
+  justify-content: space-between;
+}
+
+.admin__info-button {
+  text-decoration: none;
+}
+
+.admin__info-count {
+  display: flex;
+  align-items: center;
+  color: #647168;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 23px;
+}
+
+.admin-table {
+  background-color: white;
+  border: 1px solid #DCE2D9;
+  border-collapse: collapse;
+}
+
+.admin-table__head {
+  text-align: left;
+  color: #255D47;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 24px;
+}
+
+.admin-table__body {
+  padding: 24px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #20372E;
+}
+
+.card-manage {
+  width: 100%;
+  padding: 24px;
+  gap: 24px;
+  background-color: white;
+  border-radius: 16px;
+}
+
+.card-manage__title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 29px;
+  color: #20372E;
+}
+
+.card-manage .basic-form__input {
+  min-width: 0;
+  font-size: 16px;
+  line-height: 23px;
+  color: #647168;
+}
+
+.card-manage textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.card-manage__upload {
+  padding: 16px;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #E9EFE8;
+  border-radius: 16px;
+}
+
+.card-manage__controls {
+  flex: 1;
+  min-width: 0;
+  gap: 12px;
+}
+
+.card-manage__label {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #20372E;
+}
+
+.card-manage__file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.card-manage__choose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 264px;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #DCE2D9;
+  text-align: center;
+  line-height: 23px;
+}
+
+.card-manage__file:focus-visible + .card-manage__choose {
+  outline: 2px solid #255D47;
+  outline-offset: 3px;
+}
+
+.card-manage__image {
+  width: 160px;
+  max-width: 35%;
+  height: 120px;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+.button-pale {
+  background-color: #E9EFE8;
+  border: none;
+  padding: 12.5px 46px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 16px;
+  color: #255D47;
+}
+
+.button-pale:hover {
+  background-color: #255D47;
+  color: white;
+}
+
+.admin-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-layout {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 0;
+    width: 100%;
+    padding: 0;
+}
+
+.admin-layout .admin-nav {
+    position: static;
+    min-width: 0;
+    height: auto;
+}
+
+.admin-layout .admin {
+    width: 100%;
+    max-width: 1280px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+.admin__info,
+.admin-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin__info-button,
+.admin-table .admin-nav__button {
+    display: inline-block;
+}
+
+.admin-table-scroll {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+}
+
+.admin-table .admin-nav__button {
+    width: auto;
+    white-space: nowrap;
+}
+
+.admin-table__body,
+.card-manage {
+    overflow-wrap: anywhere;
+}
+
+.admin-table__preview {
+    max-width: 18rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

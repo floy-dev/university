@@ -1,6 +1,7 @@
 @model ContactViewDto
 @{
     ViewData["Title"] = "Контакты";
+    var status = TempData["ContactStatus"] as string;
 }
 
 <div class="games-about column">
@@ -30,11 +31,11 @@
     <div class="contacts-right column">
         <p class="contacts-form__title">Напишите нам</p>
         <p class="contacts-form__description">Оставьте сообщение — мы ответим на ваш email</p>
-        @if (TempData["ContactStatus"] is string status)
+        @if (status != null)
         {
             <p class="form-status" role="status">@status</p>
         }
-        <form class="contacts-form column" method="post" asp-controller="Home" asp-action="Contacts">
+        <form class="contacts-form column" method="post" asp-controller="Contacts" asp-action="Contacts">
             <div asp-validation-summary="ModelOnly" class="form-error" role="alert"></div>
             <div class="column">
                 <label class="contacts-form__label" for="name">Представьтесь</label>

@@ -22,6 +22,44 @@ namespace BoardGames.Data.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("BoardGames.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Categories");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Стратегия"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Для семьи"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Для компании"
+                        });
+                });
+
             modelBuilder.Entity("BoardGames.Models.ContactMessage", b =>
                 {
                     b.Property<int>("Id")
@@ -66,10 +104,8 @@ namespace BoardGames.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Category")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("character varying(50)");
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("integer");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -104,13 +140,15 @@ namespace BoardGames.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Games");
 
                     b.HasData(
                         new
                         {
                             Id = 1,
-                            Category = "Стратегия",
+                            CategoryId = 1,
                             Description = "Прокладывайте маршруты и открывайте новые места",
                             ImagePath = "~/data/1.jpg",
                             MaxMinutes = 45,
@@ -122,7 +160,7 @@ namespace BoardGames.Data.Migrations
                         new
                         {
                             Id = 2,
-                            Category = "Для семьи",
+                            CategoryId = 2,
                             Description = "Стройте уютный город и обменивайтесь ресурсами",
                             ImagePath = "~/data/2.jpg",
                             MaxMinutes = 60,
@@ -134,7 +172,7 @@ namespace BoardGames.Data.Migrations
                         new
                         {
                             Id = 3,
-                            Category = "Для компании",
+                            CategoryId = 3,
                             Description = "Объясняйте слова и ищите неожиданные ассоциации",
                             ImagePath = "~/data/3.jpg",
                             MaxMinutes = 30,
@@ -340,6 +378,17 @@ namespace BoardGames.Data.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("AspNetUserTokens", (string)null);
+                });
+
+            modelBuilder.Entity("BoardGames.Models.Game", b =>
+                {
+                    b.HasOne("BoardGames.Models.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>

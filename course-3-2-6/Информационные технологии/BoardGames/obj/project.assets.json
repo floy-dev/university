@@ -2,28 +2,6 @@
   "version": 4,
   "targets": {
     "net10.0": {
-      "ColorlibHQ.AdminLTE.AspNetCore/0.3.1": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/ColorlibHQ.AdminLTE.AspNetCore.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/ColorlibHQ.AdminLTE.AspNetCore.dll": {
-            "related": ".xml"
-          }
-        },
-        "frameworkReferences": [
-          "Microsoft.AspNetCore.App"
-        ],
-        "build": {
-          "buildTransitive/ColorlibHQ.AdminLTE.AspNetCore.props": {}
-        },
-        "buildMultiTargeting": {
-          "buildMultiTargeting/ColorlibHQ.AdminLTE.AspNetCore.props": {}
-        }
-      },
       "Humanizer.Core/2.14.1": {
         "type": "package",
         "compile": {
@@ -675,40 +653,6 @@
     }
   },
   "libraries": {
-    "ColorlibHQ.AdminLTE.AspNetCore/0.3.1": {
-      "sha512": "dMQ6FfGsVj25hY6rAF0/HZjzfyncvD13iywTjiRllf5mmSFdZDAFkY8io4HWSYgZXidXuBxevc2cKfg6ELcasg==",
-      "type": "package",
-      "path": "colorlibhq.adminlte.aspnetcore/0.3.1",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "NUGET.md",
-        "build/ColorlibHQ.AdminLTE.AspNetCore.props",
-        "build/Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
-        "build/Microsoft.AspNetCore.StaticWebAssets.props",
-        "buildMultiTargeting/ColorlibHQ.AdminLTE.AspNetCore.props",
-        "buildTransitive/ColorlibHQ.AdminLTE.AspNetCore.props",
-        "colorlibhq.adminlte.aspnetcore.0.3.1.nupkg.sha512",
-        "colorlibhq.adminlte.aspnetcore.nuspec",
-        "lib/net10.0/ColorlibHQ.AdminLTE.AspNetCore.dll",
-        "lib/net10.0/ColorlibHQ.AdminLTE.AspNetCore.xml",
-        "staticwebassets/css/adminlte-blazor.css",
-        "staticwebassets/css/adminlte.css",
-        "staticwebassets/css/adminlte.min.css",
-        "staticwebassets/css/adminlte.rtl.min.css",
-        "staticwebassets/js/adminlte-blazor.js",
-        "staticwebassets/js/adminlte-theme.js",
-        "staticwebassets/js/adminlte.js",
-        "staticwebassets/js/adminlte.min.js",
-        "staticwebassets/vendor/bootstrap-icons/font/bootstrap-icons.min.css",
-        "staticwebassets/vendor/bootstrap-icons/font/fonts/bootstrap-icons.woff",
-        "staticwebassets/vendor/bootstrap-icons/font/fonts/bootstrap-icons.woff2",
-        "staticwebassets/vendor/bootstrap/css/bootstrap.min.css",
-        "staticwebassets/vendor/bootstrap/js/bootstrap.bundle.min.js",
-        "staticwebassets/vendor/overlayscrollbars/css/overlayscrollbars.min.css",
-        "staticwebassets/vendor/overlayscrollbars/js/overlayscrollbars.browser.es6.min.js"
-      ]
-    },
     "Humanizer.Core/2.14.1": {
       "sha512": "lQKvtaTDOXnoVJ20ibTuSIOf2i0uO0MPbDhd1jm238I+U/2ZnRENj0cktKZhtchBMtCUSRQ5v4xBCUbKNmyVMw==",
       "type": "package",
@@ -2217,7 +2161,6 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "ColorlibHQ.AdminLTE.AspNetCore >= 0.3.1",
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore >= 10.0.14",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.14",
       "Npgsql.EntityFrameworkCore.PostgreSQL >= 10.0.3"
@@ -2268,10 +2211,6 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
-          "ColorlibHQ.AdminLTE.AspNetCore": {
-            "target": "Package",
-            "version": "[0.3.1, )"
-          },
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
             "target": "Package",
             "version": "[10.0.14, )"

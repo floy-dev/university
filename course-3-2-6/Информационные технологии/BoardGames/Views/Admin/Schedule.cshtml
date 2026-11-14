@@ -3,47 +3,42 @@
     ViewData["Title"] = "Расписание";
 }
 
-<div class="d-flex justify-content-end mb-4">
-    <a class="btn btn-success" asp-action="CreateSchedule">
-        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Добавить встречу
-    </a>
+<div class="row admin__info">
+    <p class="admin__info-count">Встречи клуба · @Model.Count</p>
+    <a class="admin__info-button button-green" asp-action="CreateSchedule">+ Добавить встречу</a>
 </div>
 
-<adminlte-card title="Встречи клуба">
-    @if (Model.Count == 0)
-    {
-        <p class="text-body-secondary mb-0">В расписании пока нет встреч</p>
-    }
-    else
-    {
-        <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0">
-                <thead>
+@if (Model.Count == 0)
+{
+    <p class="color-muted">В расписании пока нет встреч</p>
+}
+else
+{
+    <div class="admin-table-scroll">
+        <table class="admin-table">
+            <thead>
+                <tr style="background-color: #E9EFE8">
+                    <th scope="col" class="admin-table__head">День</th>
+                    <th scope="col" class="admin-table__head">Время</th>
+                    <th scope="col" class="admin-table__head">Встреча</th>
+                    <th scope="col" class="admin-table__head">Кому подойдёт</th>
+                    <th scope="col" class="admin-table__head">Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var schedule in Model)
+                {
                     <tr>
-                        <th scope="col">День</th>
-                        <th scope="col">Время</th>
-                        <th scope="col">Встреча</th>
-                        <th scope="col">Кому подойдёт</th>
-                        <th scope="col"><span class="visually-hidden">Действия</span></th>
+                        <td class="admin-table__body">@schedule.Day</td>
+                        <td class="admin-table__body">@schedule.Time</td>
+                        <td class="admin-table__body">@schedule.Name</td>
+                        <td class="admin-table__body">@schedule.Level</td>
+                        <td class="admin-table__body">
+                            <a class="admin-nav__button button-pale" asp-action="EditSchedule" asp-route-id="@schedule.Id">Редактировать</a>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    @foreach (var schedule in Model)
-                    {
-                        <tr>
-                            <td>@schedule.Day</td>
-                            <td>@schedule.Time</td>
-                            <td>@schedule.Name</td>
-                            <td>@schedule.Level</td>
-                            <td class="text-end">
-                                <a class="btn btn-outline-success btn-sm" asp-action="EditSchedule" asp-route-id="@schedule.Id">
-                                    <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Редактировать
-                                </a>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    }
-</adminlte-card>
+                }
+            </tbody>
+        </table>
+    </div>
+}

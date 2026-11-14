@@ -11,7 +11,7 @@ public class GameEditViewDto : IValidatableObject
     public string Title { get; set; } = "";
 
     [Required(ErrorMessage = "Выберите категорию")]
-    public string Category { get; set; } = "";
+    public int? CategoryId { get; set; }
 
     [Required(ErrorMessage = "Добавьте описание игры")]
     [StringLength(1000, ErrorMessage = "Описание должно содержать не более 1000 символов")]
@@ -37,10 +37,6 @@ public class GameEditViewDto : IValidatableObject
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
-        if (Category is not ("Стратегия" or "Для семьи" or "Для компании"))
-        {
-            yield return new ValidationResult("Выберите категорию из списка", ["Category"]);
-        }
         if (MinPlayers > MaxPlayers)
         {
             yield return new ValidationResult("Максимум игроков не может быть меньше минимума", ["MaxPlayers"]);

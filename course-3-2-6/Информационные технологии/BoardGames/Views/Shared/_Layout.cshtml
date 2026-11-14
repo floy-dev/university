@@ -10,10 +10,11 @@
 </head>
 <body>
     <partial name="_Header" />
-    <main>
+    <main class="public-main">
         @RenderBody()
     </main>
     <partial name="_Footer" />
+    <script type="module" src="~/js/logo-animation.js" asp-append-version="true"></script>
     @RenderSection("Scripts", required: false)
 </body>
 </html>

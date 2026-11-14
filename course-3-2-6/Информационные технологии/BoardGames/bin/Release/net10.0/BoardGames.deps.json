@@ -8,21 +8,12 @@
     ".NETCoreApp,Version=v10.0": {
       "BoardGames/1.0.0": {
         "dependencies": {
-          "ColorlibHQ.AdminLTE.AspNetCore": "0.3.1",
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": "10.0.14",
           "Microsoft.EntityFrameworkCore.Design": "10.0.14",
           "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.3"
         },
         "runtime": {
           "BoardGames.dll": {}
-        }
-      },
-      "ColorlibHQ.AdminLTE.AspNetCore/0.3.1": {
-        "runtime": {
-          "lib/net10.0/ColorlibHQ.AdminLTE.AspNetCore.dll": {
-            "assemblyVersion": "0.3.1.0",
-            "fileVersion": "0.3.1.0"
-          }
         }
       },
       "Humanizer.Core/2.14.1": {
@@ -504,13 +495,6 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
-    },
-    "ColorlibHQ.AdminLTE.AspNetCore/0.3.1": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-dMQ6FfGsVj25hY6rAF0/HZjzfyncvD13iywTjiRllf5mmSFdZDAFkY8io4HWSYgZXidXuBxevc2cKfg6ELcasg==",
-      "path": "colorlibhq.adminlte.aspnetcore/0.3.1",
-      "hashPath": "colorlibhq.adminlte.aspnetcore.0.3.1.nupkg.sha512"
     },
     "Humanizer.Core/2.14.1": {
       "type": "package",

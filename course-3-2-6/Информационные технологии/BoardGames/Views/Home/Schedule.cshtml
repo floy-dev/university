@@ -19,39 +19,41 @@
             <p class="research-tab__description">@meeting.Time / @meeting.Level</p>
         </div>
         <div class="research-right">
-            <a class="button-green" asp-controller="Home" asp-action="Contacts">Задать вопрос</a>
+            <a class="button-green" asp-controller="Contacts" asp-action="Contacts">Задать вопрос</a>
         </div>
     </div>
 }
 
-<table class="schedule-table">
-    <thead>
-        <tr style="background-color: #E9EFE8">
-            <th scope="col" class="schedule-table__head">День</th>
-            <th scope="col" class="schedule-table__head">Время</th>
-            <th scope="col" class="schedule-table__head">Встреча</th>
-            <th scope="col" class="schedule-table__head">Кому подойдёт</th>
-        </tr>
-    </thead>
+<div class="schedule-table-scroll" role="region" aria-label="Расписание встреч" tabindex="0">
+    <table class="schedule-table">
+        <thead>
+            <tr style="background-color: #E9EFE8">
+                <th scope="col" class="schedule-table__head">День</th>
+                <th scope="col" class="schedule-table__head">Время</th>
+                <th scope="col" class="schedule-table__head">Встреча</th>
+                <th scope="col" class="schedule-table__head">Кому подойдёт</th>
+            </tr>
+        </thead>
 
-    <tbody>
-        @if (Model.Count == 0)
-        {
-            <tr>
-                <td class="schedule-table__body" colspan="4">В расписании пока нет встреч</td>
-            </tr>
-        }
-        @foreach (var schedule in Model)
-        {
-            <tr>
-                <td class="schedule-table__body">@schedule.Day</td>
-                <td class="schedule-table__body">@schedule.Time</td>
-                <td class="schedule-table__body">@schedule.Name</td>
-                <td class="schedule-table__body">@schedule.Level</td>
-            </tr>
-        }
-    </tbody>
-</table>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td class="schedule-table__body" colspan="4">В расписании пока нет встреч</td>
+                </tr>
+            }
+            @foreach (var schedule in Model)
+            {
+                <tr>
+                    <td class="schedule-table__body">@schedule.Day</td>
+                    <td class="schedule-table__body">@schedule.Time</td>
+                    <td class="schedule-table__body">@schedule.Name</td>
+                    <td class="schedule-table__body">@schedule.Level</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
 
 <div class="schedule-info column">
     <p class="schedule__title">Если вы у нас впервые</p>

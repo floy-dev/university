@@ -3,40 +3,35 @@
     ViewData["Title"] = "Карточки игр";
 }
 
-<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-    <p class="text-body-secondary mb-0">Коллекция клуба · @Model.Count</p>
-    <a class="btn btn-success" asp-action="CreateGame">
-        <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Добавить игру
-    </a>
+<div class="row admin__info">
+    <p class="admin__info-count">Коллекция клуба · @Model.Count</p>
+    <a class="admin__info-button button-green" asp-action="CreateGame">+ Добавить игру</a>
 </div>
-<adminlte-card title="Коллекция игр">
-    <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-            <thead>
+
+<div class="admin-table-scroll">
+    <table class="admin-table">
+        <thead>
+            <tr style="background-color: #E9EFE8">
+                <th scope="col" class="admin-table__head">Название</th>
+                <th scope="col" class="admin-table__head">Категория</th>
+                <th scope="col" class="admin-table__head">Игроков</th>
+                <th scope="col" class="admin-table__head">Время</th>
+                <th scope="col" class="admin-table__head">Действие</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var game in Model)
+            {
                 <tr>
-                    <th scope="col">Игра</th>
-                    <th scope="col">Категория</th>
-                    <th scope="col">Игроков</th>
-                    <th scope="col">Время</th>
-                    <th scope="col"><span class="visually-hidden">Действия</span></th>
+                    <td class="admin-table__body">@game.Title</td>
+                    <td class="admin-table__body">@game.Category</td>
+                    <td class="admin-table__body">@game.MinPlayers–@game.MaxPlayers</td>
+                    <td class="admin-table__body">@game.MinMinutes–@game.MaxMinutes мин</td>
+                    <td class="admin-table__body">
+                        <a class="admin-nav__button button-pale" asp-action="EditGame" asp-route-id="@game.Id">Редактировать</a>
+                    </td>
                 </tr>
-            </thead>
-            <tbody>
-                @foreach (var game in Model)
-                {
-                    <tr>
-                        <td>@game.Title</td>
-                        <td>@game.Category</td>
-                        <td>@game.MinPlayers–@game.MaxPlayers</td>
-                        <td>@game.MinMinutes–@game.MaxMinutes мин</td>
-                        <td class="text-end">
-                            <a class="btn btn-outline-success btn-sm" asp-action="EditGame" asp-route-id="@game.Id">
-                                <i class="bi bi-pencil-square me-1" aria-hidden="true"></i> Редактировать
-                            </a>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
-</adminlte-card>
+            }
+        </tbody>
+    </table>
+</div>

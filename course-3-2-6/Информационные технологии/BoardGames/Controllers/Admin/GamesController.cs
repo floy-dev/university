@@ -3,6 +3,7 @@ using BoardGames.Models;
 using BoardGames.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace BoardGames.Controllers.Admin;
 
@@ -22,34 +23,30 @@ public class GamesController(ApplicationDbContext db) : Controller
     [HttpGet]
     public IActionResult Games()
     {
-        return View("~/Views/Admin/Games.cshtml", db.Games.OrderBy(game => game.Id).Select(game => new GamePreviewViewDto
-        {
-            Id = game.Id, Title = game.Title, Category = game.Category, Description = game.Description,
-            MinPlayers = game.MinPlayers, MaxPlayers = game.MaxPlayers,
-            MinMinutes = game.MinMinutes, MaxMinutes = game.MaxMinutes
-        }).ToList());
+        var games = GamePreviewViewDto.FromGames(db.Games.OrderBy(game => game.Id)).ToList();
+        return View("~/Views/Admin/Games.cshtml", games);
     }
 
     [HttpGet]
     public IActionResult CreateGame()
     {
-        return View(GameFormView, new GameEditViewDto());
+        return ShowGameForm(new GameEditViewDto());
     }
 
     [HttpGet]
     public IActionResult EditGame(int id)
     {
         var game = db.Games.FirstOrDefault(game => game.Id == id);
-        if (game is null)
+        if (game == null)
         {
             return NotFound();
         }
-        return View(GameFormView, new GameEditViewDto
+        return ShowGameForm(new GameEditViewDto
         {
-            Id = game.Id, Title = game.Title, Category = game.Category, Description = game.Description,
+            Id = game.Id, Title = game.Title, CategoryId = game.CategoryId, Description = game.Description,
             MinPlayers = game.MinPlayers, MaxPlayers = game.MaxPlayers,
             MinMinutes = game.MinMinutes, MaxMinutes = game.MaxMinutes
-        });
+        }, game);
     }
 
     [HttpPost]
@@ -58,17 +55,22 @@ public class GamesController(ApplicationDbContext db) : Controller
     public IActionResult SaveGame(GameEditViewDto model)
     {
         var game = model.Id == 0 ? new Game() : db.Games.Find(model.Id);
-        if (game is null)
+        if (game == null)
         {
             return NotFound();
         }
-        if (model.Id == 0 && model.Image is null)
+        if (model.Id == 0 && model.Image == null)
         {
             ModelState.AddModelError("Image", "Добавьте изображение игры");
         }
+        var categoryId = model.CategoryId;
+        if (categoryId != null && !db.Categories.Any(category => category.Id == categoryId))
+        {
+            ModelState.AddModelError("CategoryId", "Выберите категорию из списка");
+        }
         byte[]? imageData = null;
         string? contentType = "image/png";
-        if (model.Image is not null)
+        if (model.Image != null)
         {
             using var stream = new MemoryStream();
             model.Image.CopyTo(stream);
@@ -76,17 +78,17 @@ public class GamesController(ApplicationDbContext db) : Controller
         }
         if (!ModelState.IsValid)
         {
-            return View(GameFormView, model);
+            return ShowGameForm(model, game);
         }
         
         game.Title = model.Title.Trim();
-        game.Category = model.Category;
+        game.CategoryId = model.CategoryId!.Value;
         game.Description = model.Description.Trim();
         game.MinPlayers = model.MinPlayers!.Value;
         game.MaxPlayers = model.MaxPlayers!.Value;
         game.MinMinutes = model.MinMinutes!.Value;
         game.MaxMinutes = model.MaxMinutes!.Value;
-        if (imageData is not null)
+        if (imageData != null)
         {
             game.ImageData = imageData;
             game.ImageContentType = contentType;
@@ -106,7 +108,7 @@ public class GamesController(ApplicationDbContext db) : Controller
     public IActionResult DeleteGame(int id)
     {
         var game = db.Games.Find(id);
-        if (game is null)
+        if (game == null)
         {
             return NotFound();
         }
@@ -114,5 +116,15 @@ public class GamesController(ApplicationDbContext db) : Controller
         db.SaveChanges();
         TempData["Status"] = "Игра удалена";
         return RedirectToAction("Games");
+    }
+
+    private IActionResult ShowGameForm(GameEditViewDto model, Game? game = null)
+    {
+        ViewData["Categories"] = new SelectList(db.Categories.OrderBy(category => category.Id).ToList(), "Id", "Name");
+        if (game != null && ((game.ImageData != null && game.ImageContentType != null) || !string.IsNullOrEmpty(game.ImagePath)))
+        {
+            ViewData["GameImageUrl"] = Url.Action("GameImage", "Catalog", new { id = game.Id });
+        }
+        return View(GameFormView, model);
     }
 }

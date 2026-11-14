@@ -1,5 +1,4 @@
 using BoardGames.Data;
-using ColorlibHQ.AdminLTE.AspNetCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
@@ -14,8 +13,6 @@ var connection = new NpgsqlConnectionStringBuilder(builder.Configuration.GetConn
 
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql(connection.ConnectionString));
 builder.Services.AddControllersWithViews();
-// Добавляем админ панель
-builder.Services.AddAdminLte(builder.Configuration);
 builder.Services.AddHttpContextAccessor();
 // аутентификация
 builder.Services.AddIdentityCore<IdentityUser>(options =>

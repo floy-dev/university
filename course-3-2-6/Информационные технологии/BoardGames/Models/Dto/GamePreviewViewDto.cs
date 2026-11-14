@@ -11,4 +11,19 @@ public class GamePreviewViewDto
     public int? MaxPlayers { get; init; }
     public int? MinMinutes { get; init; }
     public int? MaxMinutes { get; init; }
+
+    public static IQueryable<GamePreviewViewDto> FromGames(IQueryable<Game> games)
+    {
+        return games.Select(game => new GamePreviewViewDto
+        {
+            Id = game.Id,
+            Title = game.Title,
+            Category = game.Category.Name,
+            Description = game.Description,
+            MinPlayers = game.MinPlayers,
+            MaxPlayers = game.MaxPlayers,
+            MinMinutes = game.MinMinutes,
+            MaxMinutes = game.MaxMinutes
+        });
+    }
 }

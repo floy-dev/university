@@ -1,6 +1,9 @@
 @model IReadOnlyList<GamePreviewViewDto>
 @{
     ViewData["Title"] = "Игры";
+    var categories = (IReadOnlyList<Category>)ViewData["Categories"]!;
+    var selectedCategory = (string?)ViewData["Category"];
+    var search = ViewData["GameSearch"] as string;
 }
 
 <div class="games-about column">
@@ -9,12 +12,27 @@
     <p class="games__description">Выбирайте спокойную стратегию, семейную игру или шумную партию с друзьями</p>
 </div>
 
-<div class="tabs row">
-    <a class="tab @(ViewData["Category"] is null ? "tab-active" : "")" asp-action="Games">Все игры</a>
-    @foreach (var category in new[] { "Стратегия", "Для семьи", "Для компании" })
-    {
-        <a class="tab @((string?)ViewData["Category"] == category ? "tab-active" : "")" asp-action="Games" asp-route-category="@category">@(category == "Стратегия" ? "Стратегии" : category)</a>
-    }
+<div class="games-filters column">
+    <form class="games-search row" method="get" asp-action="Games" role="search">
+        @if (selectedCategory != null)
+        {
+            <input type="hidden" name="category" value="@selectedCategory" />
+        }
+        <input class="games-search__input" type="search" name="q" value="@search" placeholder="Название игры" aria-label="Поиск по названию игры" />
+        <button class="button-green" type="submit">Найти</button>
+        @if (search != null)
+        {
+            <a class="button-white" asp-action="Games" asp-route-category="@selectedCategory">Сбросить поиск</a>
+        }
+    </form>
+
+    <div class="tabs row">
+        <a class="tab @(selectedCategory == null ? "tab-active" : "")" asp-action="Games" asp-route-q="@search">Все игры</a>
+        @foreach (var category in categories)
+        {
+            <a class="tab @(selectedCategory == category.Name ? "tab-active" : "")" asp-action="Games" asp-route-category="@category.Name" asp-route-q="@search">@category.Name</a>
+        }
+    </div>
 </div>
 
 <partial name="_GameCards" model="Model" />
@@ -25,6 +43,6 @@
         <p class="research-tab__description">Расскажите, сколько вас и какие игры вам нравятся — поможем выбрать</p>
     </div>
     <div class="research-right">
-        <a class="button-green" asp-controller="Home" asp-action="Contacts">Задать вопрос</a>
+        <a class="button-green" asp-controller="Contacts" asp-action="Contacts">Задать вопрос</a>
     </div>
 </div>

@@ -4,34 +4,47 @@
     var filter = (string?)ViewData["Filter"];
 }
 
-<p class="text-body-secondary mb-4">Обращения из формы на странице «Контакты»</p>
-<div class="d-flex flex-wrap gap-2 mb-4">
-    <a class="btn @(filter is null ? "btn-success" : "btn-outline-success")" asp-action="Messages">Все</a>
-    <a class="btn @(filter == "unread" ? "btn-success" : "btn-outline-success")" asp-action="Messages" asp-route-filter="unread">Новые</a>
-    <a class="btn @(filter == "read" ? "btn-success" : "btn-outline-success")" asp-action="Messages" asp-route-filter="read">Прочитанные</a>
+<p class="games__description">Обращения из формы на странице «Контакты»</p>
+<div class="row admin-actions">
+    <a class="admin__info-button @(filter == null ? "button-green" : "button-pale")" asp-action="Messages">Все</a>
+    <a class="admin__info-button @(filter == "unread" ? "button-green" : "button-pale")" asp-action="Messages" asp-route-filter="unread">Новые</a>
+    <a class="admin__info-button @(filter == "read" ? "button-green" : "button-pale")" asp-action="Messages" asp-route-filter="read">Прочитанные</a>
 </div>
-<adminlte-card title="Входящие сообщения">
-    @if (Model.Count == 0)
-    {
-        <div class="text-center py-5">
-            <i class="bi bi-inbox fs-1 text-body-secondary" aria-hidden="true"></i>
-            <h2 class="h5 mt-3">Пока нет сообщений</h2>
-        </div>
-    }
-    else
-    {
-        <div class="list-group list-group-flush">
-            @foreach (var message in Model)
-            {
-                <a class="list-group-item list-group-item-action py-3" asp-action="Message" asp-route-id="@message.Id">
-                    <div class="d-flex justify-content-between gap-3 mb-2">
-                        <strong>@message.Name · @message.Email</strong>
-                        <span class="badge @(message.IsRead ? "text-bg-secondary" : "text-bg-success")">@(message.IsRead ? "Прочитано" : "Новое")</span>
-                    </div>
-                    <p class="text-truncate mb-2">@message.Message</p>
-                    <small class="text-body-secondary">@message.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</small>
-                </a>
-            }
-        </div>
-    }
-</adminlte-card>
+
+@if (Model.Count == 0)
+{
+    <p class="color-muted">Пока нет сообщений</p>
+}
+else
+{
+    <div class="admin-table-scroll">
+        <table class="admin-table">
+            <thead>
+                <tr style="background-color: #E9EFE8">
+                    <th scope="col" class="admin-table__head">Имя</th>
+                    <th scope="col" class="admin-table__head">Email</th>
+                    <th scope="col" class="admin-table__head">Сообщение</th>
+                    <th scope="col" class="admin-table__head">Статус</th>
+                    <th scope="col" class="admin-table__head">Действие</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var message in Model)
+                {
+                    <tr>
+                        <td class="admin-table__body">@message.Name</td>
+                        <td class="admin-table__body">@message.Email</td>
+                        <td class="admin-table__body"><p class="admin-table__preview">@message.Message</p></td>
+                        <td class="admin-table__body">
+                            @(message.IsRead ? "Прочитано" : "Новое")
+                            <p class="color-muted">@message.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+                        </td>
+                        <td class="admin-table__body">
+                            <a class="admin-nav__button button-pale" asp-action="Message" asp-route-id="@message.Id">Открыть</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,17 @@
+@model CategoryEditViewDto
+@{
+    ViewData["Title"] = "Редактирование категории";
+}
+
+<form class="basic-form card-manage column" method="post" asp-action="SaveCategory">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="All" class="basic-form__error form-error" role="alert"></div>
+    <div class="column">
+        <label class="basic-form__label" asp-for="Name">Название категории</label>
+        <input class="basic-form__input" asp-for="Name" />
+    </div>
+    <div class="row center admin-actions">
+        <button class="button-green" type="submit">Сохранить</button>
+        <a class="admin__info-button button-pale" asp-action="Categories">Отмена</a>
+    </div>
+</form>

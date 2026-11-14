@@ -28,7 +28,7 @@ public class SchedulesController(ApplicationDbContext db) : Controller
     public IActionResult EditSchedule(int id)
     {
         var schedule = db.Schedules.Find(id);
-        if (schedule is null)
+        if (schedule == null)
         {
             return NotFound();
         }
@@ -53,7 +53,7 @@ public class SchedulesController(ApplicationDbContext db) : Controller
         }
 
         var schedule = model.Id == 0 ? new Schedule() : db.Schedules.Find(model.Id);
-        if (schedule is null)
+        if (schedule == null)
         {
             return NotFound();
         }
@@ -78,7 +78,7 @@ public class SchedulesController(ApplicationDbContext db) : Controller
     public IActionResult DeleteSchedule(int id)
     {
         var schedule = db.Schedules.Find(id);
-        if (schedule is null)
+        if (schedule == null)
         {
             return NotFound();
         }
