@@ -124,10 +124,11 @@ C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационн
 C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
-C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\mfku0vv89c-{0}-zkzp2vi5lm-zkzp2vi5lm.gz
 C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\3cl5o1z2en-{0}-alx2zfwsax-alx2zfwsax.gz
 C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\vtne2endqs-{0}-qxx9g9nhq0-qxx9g9nhq0.gz
 C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\1lq43je0a7-{0}-4dbkxh2guu-4dbkxh2guu.gz
-C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\6rj4jmeuim-{0}-josyapv1ge-josyapv1ge.gz
-C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\qmmkobt3yu-{0}-kgj0j2gr8i-kgj0j2gr8i.gz
 C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\mdsbirbktu-{0}-4qbr67xw5s-4qbr67xw5s.gz
+C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\ilfcq5vs9m-{0}-kgj0j2gr8i-kgj0j2gr8i.gz
+C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\d71m1jnle5-{0}-zkzp2vi5lm-zkzp2vi5lm.gz
+C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\6rj4jmeuim-{0}-ltdge2iu8l-ltdge2iu8l.gz
+C:\Users\acced\OneDrive\Desktop\university\course-3-2-6\Информационные технологии\BoardGames\obj\Debug\net10.0\compressed\9vjr4fbb3i-{0}-ifax7c0731-ifax7c0731.gz
